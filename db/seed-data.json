@@ -1,0 +1,1936 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "name": "BehavioralHealthCore",
+      "description": "Core behavioral health condition primitives"
+    },
+    {
+      "id": 2,
+      "name": "CrossCutting",
+      "description": "Cross-cutting modulators that affect multiple primitives"
+    },
+    {
+      "id": 3,
+      "name": "AtomicEDA",
+      "description": "Low-level atomic data processing and ML primitives"
+    },
+    {
+      "id": 4,
+      "name": "KernelJasterish",
+      "description": "Fundamental Jasterish micro-kernel building blocks"
+    },
+    {
+      "id": 5,
+      "name": "Orchestration",
+      "description": "Sovereign platform orchestration primitives"
+    }
+  ],
+  "primitives": [
+    {
+      "id": "BH-01",
+      "name": "Executive Depletion (Burnout Precursor)",
+      "categoryId": 1,
+      "description": "Sustained cognitive fatigue leading to reduced executive function and performance variance.",
+      "signalsModel": "State machine Normal → Elevated Load → Depletion Threshold; metric ExecutiveBudgetRemaining = f(HRV_trend, context_switches_last_90min, task_completion_quality); unhealthy when d(budget)/dt < -threshold >25min",
+      "adaptations": "tighten context-switch budget; forced micro-recovery (8min); reduce sensory input; elevate masking risk score",
+      "source": "engine/nnos/docs/2026-05-29-Behavioral-Health-Condition-Primitives-Catalogue.md",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "BH-02",
+      "name": "Masking Load Accumulation",
+      "categoryId": 1,
+      "description": "Accumulation of effort spent performing normality while internal resources are depleted.",
+      "signalsModel": "MaskingLoad = (SocialDemand + CognitiveMaskingEffort) - RecoveryCredits; exceeds baseline + acceleration",
+      "adaptations": "preemptive demand reduction; insert decompression context; auto-decline meetings; increase MorphogeneticMaintainer priority",
+      "source": "engine/nnos/docs/2026-05-29-Behavioral-Health-Condition-Primitives-Catalogue.md",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "BH-03",
+      "name": "Sensory Overload / Processing Capacity Exhaustion",
+      "categoryId": 1,
+      "description": "Overwhelm of sensory channels leading to error increase and withdrawal.",
+      "signalsModel": "SensoryLoadIndex = weighted_sum(auditory,visual,proprioceptive,interoceptive); > personal_capacity * 0.85 for >12min",
+      "adaptations": "dynamic UI/notification reduction; environmental suggestions; sensory buffer periods; noise-cancelling priority",
+      "source": "engine/nnos/docs/2026-05-29-Behavioral-Health-Condition-Primitives-Catalogue.md",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "BH-04",
+      "name": "Context Switching Fragmentation",
+      "categoryId": 1,
+      "description": "Fragmented attention from rapid or forced context changes reducing depth and quality.",
+      "signalsModel": "ContextFragmentationScore = unique_contexts_last_45min / average_dwell_time; exceeds optimum + negative output trend",
+      "adaptations": "hard context-switch budget enforcement; context lock mode; automatic task grouping; post-switch recovery buffer",
+      "source": "engine/nnos/docs/2026-05-29-Behavioral-Health-Condition-Primitives-Catalogue.md",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "BH-05",
+      "name": "Rejection Sensitive Dysphoria (RSD) / Emotional Dysregulation Spike",
+      "categoryId": 1,
+      "description": "Acute emotional crash after perceived negative input leading to agency collapse and avoidance.",
+      "signalsModel": "Short-term deviation on emotional valence + task abandonment >2.5σ in 15min window",
+      "adaptations": "raise task acceptance thresholds; insert low-stakes high-mastery micro-tasks; suppress non-essential feedback; targeted morphogenetic emotional stabilization",
+      "source": "engine/nnos/docs/2026-05-29-Behavioral-Health-Condition-Primitives-Catalogue.md",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "BH-06",
+      "name": "Sleep Debt / Circadian Misalignment Impact",
+      "categoryId": 1,
+      "description": "Impaired cognitive capacity from insufficient or mistimed rest affecting tolerance and variance.",
+      "signalsModel": "CognitiveCapacityModifier = f(sleep_debt_hours, time_since_last_quality_rest, circadian_phase_offset); <0.75 baseline",
+      "adaptations": "aggressive total cognitive load reduction; ban high-stakes/novel tasks in low windows; stronger wind-down enforcement; auto reschedule non-critical",
+      "source": "engine/nnos/docs/2026-05-29-Behavioral-Health-Condition-Primitives-Catalogue.md",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "CC-01",
+      "name": "Fluctuation Velocity",
+      "categoryId": 2,
+      "description": "Rate of change across any primary metric (core modulator).",
+      "signalsModel": "d(metric)/dt tracking",
+      "adaptations": "early trigger on high velocity",
+      "source": "engine/nnos/docs/2026-05-29-Behavioral-Health-Condition-Primitives-Catalogue.md",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "CC-02",
+      "name": "Recovery Debt",
+      "categoryId": 2,
+      "description": "Cumulative deficit in restorative activities modulating all states.",
+      "signalsModel": "integrated restorative credits vs expenditure",
+      "adaptations": "prioritize recovery in scheduling",
+      "source": "engine/nnos/docs/2026-05-29-Behavioral-Health-Condition-Primitives-Catalogue.md",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "CC-03",
+      "name": "Masking Efficiency",
+      "categoryId": 2,
+      "description": "Ratio of outward performance to internal physiological/behavioral cost.",
+      "signalsModel": "performance / cost ratio",
+      "adaptations": "detect low efficiency to trigger offsets",
+      "source": "engine/nnos/docs/2026-05-29-Behavioral-Health-Condition-Primitives-Catalogue.md",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "CC-04",
+      "name": "Context Budget Remaining",
+      "categoryId": 2,
+      "description": "Remaining allowable context switches or cognitive switches before depletion threshold.",
+      "signalsModel": "budget_remaining = f(HRV, switches, quality)",
+      "adaptations": "core input to multiple adaptations",
+      "source": "engine/nnos/docs/2026-05-29-Behavioral-Health-Condition-Primitives-Catalogue.md",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "P001",
+      "name": "LOAD",
+      "categoryId": 3,
+      "description": "Fetch live agent corpus from API",
+      "signalsModel": "API fetch operation",
+      "adaptations": "data ingestion entry point",
+      "source": "engine/nnos/archives/glog_eda_engine.jsx",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "P010",
+      "name": "INSPECT_SHAPE",
+      "categoryId": 3,
+      "description": "Cardinality: agents x fields x depth",
+      "signalsModel": "shape inspection",
+      "adaptations": "data quality gate",
+      "source": "engine/nnos/archives/glog_eda_engine.jsx",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "P011",
+      "name": "INSPECT_TYPES",
+      "categoryId": 3,
+      "description": "Field type classification per agent",
+      "signalsModel": "type inference",
+      "adaptations": "schema validation",
+      "source": "engine/nnos/archives/glog_eda_engine.jsx",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "P014",
+      "name": "INSPECT_MISSING",
+      "categoryId": 3,
+      "description": "Null / absent field detection",
+      "signalsModel": "missing value analysis",
+      "adaptations": "imputation or alert",
+      "source": "engine/nnos/archives/glog_eda_engine.jsx",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "P040",
+      "name": "AGG_MEAN",
+      "categoryId": 3,
+      "description": "Mean token usage across agents",
+      "signalsModel": "statistical mean aggregation",
+      "adaptations": "baseline computation",
+      "source": "engine/nnos/archives/glog_eda_engine.jsx",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "P042",
+      "name": "AGG_SD",
+      "categoryId": 3,
+      "description": "Standard deviation of token usage",
+      "signalsModel": "std dev aggregation",
+      "adaptations": "variance detection",
+      "source": "engine/nnos/archives/glog_eda_engine.jsx",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "P049",
+      "name": "AGG_IQR",
+      "categoryId": 3,
+      "description": "IQR outlier boundary computation",
+      "signalsModel": "interquartile range",
+      "adaptations": "robust outlier bounds",
+      "source": "engine/nnos/archives/glog_eda_engine.jsx",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "P093",
+      "name": "DETECT_OUTLIER",
+      "categoryId": 3,
+      "description": "Flag statistical anomalies (1.5x IQR)",
+      "signalsModel": "IQR-based outlier flagging",
+      "adaptations": "anomaly alert or filter",
+      "source": "engine/nnos/archives/glog_eda_engine.jsx",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "P050",
+      "name": "GROUP_AGG",
+      "categoryId": 3,
+      "description": "Segment aggregation by provider + type",
+      "signalsModel": "grouped aggregation",
+      "adaptations": "segmented analytics",
+      "source": "engine/nnos/archives/glog_eda_engine.jsx",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "P052",
+      "name": "CROSS_TAB",
+      "categoryId": 3,
+      "description": "Provider x Type contingency table",
+      "signalsModel": "cross tabulation",
+      "adaptations": "relationship discovery",
+      "source": "engine/nnos/archives/glog_eda_engine.jsx",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "P047",
+      "name": "AGG_QUANTILE",
+      "categoryId": 3,
+      "description": "Decision threshold quantiles [Q1,Q2,Q3]",
+      "signalsModel": "quantile computation",
+      "adaptations": "threshold setting",
+      "source": "engine/nnos/archives/glog_eda_engine.jsx",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "G015",
+      "name": "EMIT_ARTIFACT",
+      "categoryId": 3,
+      "description": "Export validated analysis artifact",
+      "signalsModel": "artifact generation",
+      "adaptations": "output persistence",
+      "source": "engine/nnos/archives/glog_eda_engine.jsx",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "C052",
+      "name": "RANDOM_FOREST",
+      "categoryId": 3,
+      "description": "Random Forest classifier (used in profile refinement etc.)",
+      "signalsModel": "ensemble tree classification",
+      "adaptations": "predictive modeling",
+      "source": "engine/nnos/stubs/primitive_map.json.stub",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "C061",
+      "name": "TS_AUTOCORRELATION",
+      "categoryId": 3,
+      "description": "Time series autocorrelation feature",
+      "signalsModel": "TS autocorrelation computation",
+      "adaptations": "drift and pattern detection",
+      "source": "engine/nnos/stubs/primitive_map.json.stub",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "KERNEL-boot",
+      "name": "boot",
+      "categoryId": 4,
+      "description": "Bootstrapping and initialization primitive",
+      "signalsModel": "boot sequence, ROM handoff",
+      "adaptations": "system initialization",
+      "source": "neurodios/jasterish-microkernel/boot.jstr",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "KERNEL-bus",
+      "name": "bus",
+      "categoryId": 4,
+      "description": "Sovereign Event Bus primitive for decoupled communication",
+      "signalsModel": "publish/subscribe, event transport",
+      "adaptations": "inter-component messaging, NINL eventing",
+      "source": "neurodios/jasterish-microkernel/bus.jstr",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "KERNEL-disk",
+      "name": "disk",
+      "categoryId": 4,
+      "description": "Disk driver and storage primitive",
+      "signalsModel": "ATA PIO, block access",
+      "adaptations": "persistent storage",
+      "source": "neurodios/jasterish-microkernel/disk.jstr",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "KERNEL-drivers",
+      "name": "drivers",
+      "categoryId": 4,
+      "description": "Hardware driver abstraction primitive",
+      "signalsModel": "device driver interfaces",
+      "adaptations": "hardware abstraction layer",
+      "source": "neurodios/jasterish-microkernel/drivers.jstr",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "KERNEL-elf",
+      "name": "elf",
+      "categoryId": 4,
+      "description": "ELF loader and executable format primitive",
+      "signalsModel": "ELF parsing and loading",
+      "adaptations": "program execution",
+      "source": "neurodios/jasterish-microkernel/elf.jstr",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "KERNEL-idt",
+      "name": "idt",
+      "categoryId": 4,
+      "description": "Interrupt Descriptor Table and exception handling primitive",
+      "signalsModel": "IDT setup, exception dispatch",
+      "adaptations": "fault and interrupt handling",
+      "source": "neurodios/jasterish-microkernel/idt.jstr",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "KERNEL-ipc",
+      "name": "ipc",
+      "categoryId": 4,
+      "description": "Inter-Process Communication primitive",
+      "signalsModel": "message passing, shared memory",
+      "adaptations": "process coordination",
+      "source": "neurodios/jasterish-microkernel/ipc.jstr",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "KERNEL-kernel",
+      "name": "kernel",
+      "categoryId": 4,
+      "description": "Core kernel scheduling and management primitive",
+      "signalsModel": "kernel main loop, tasking",
+      "adaptations": "system control",
+      "source": "neurodios/jasterish-microkernel/kernel.jstr",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "KERNEL-memory",
+      "name": "memory",
+      "categoryId": 4,
+      "description": "Memory management primitive (including CoW fork support)",
+      "signalsModel": "allocation, paging, fork",
+      "adaptations": "memory safety and efficiency",
+      "source": "neurodios/jasterish-microkernel/memory.jstr",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "KERNEL-process",
+      "name": "process",
+      "categoryId": 4,
+      "description": "Process lifecycle and management primitive",
+      "signalsModel": "process create, exec, exit",
+      "adaptations": "process isolation and control",
+      "source": "neurodios/jasterish-microkernel/process.jstr",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "KERNEL-syscall",
+      "name": "syscall",
+      "categoryId": 4,
+      "description": "System call interface primitive",
+      "signalsModel": "syscall table and dispatch",
+      "adaptations": "user/kernel boundary",
+      "source": "neurodios/jasterish-microkernel/syscall.jstr",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "KERNEL-vfs",
+      "name": "vfs",
+      "categoryId": 4,
+      "description": "Virtual File System and RAMFS primitive",
+      "signalsModel": "VFS abstraction, file ops",
+      "adaptations": "unified storage interface",
+      "source": "neurodios/jasterish-microkernel/vfs.jstr",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "ORCH-01",
+      "name": "Workload / Component Model",
+      "categoryId": 5,
+      "description": "Declarative model for desired state (Component) vs realized (Workload) with Environment and versioning",
+      "signalsModel": "YAML/JSON or JStar spec",
+      "adaptations": "declarative orchestration entry point",
+      "source": "neurodios/docs/*-Orchestration-Primitives-Tech-Spec-Stub.md",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "ORCH-02",
+      "name": "Environment & Tenancy Abstraction",
+      "categoryId": 5,
+      "description": "Explicit Environment boundaries, tenancy mapping, promotion rules",
+      "signalsModel": "environment entities and rules",
+      "adaptations": "isolation and promotion",
+      "source": "neurodios/docs/*-Orchestration-Primitives-Tech-Spec-Stub.md",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "ORCH-03",
+      "name": "Workload Lifecycle Operations",
+      "categoryId": 5,
+      "description": "Create, Update, Promote, Retire, observation, basic rollout",
+      "signalsModel": "lifecycle verbs + status",
+      "adaptations": "workload management loop",
+      "source": "neurodios/docs/*-Orchestration-Primitives-Tech-Spec-Stub.md",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "ORCH-04",
+      "name": "Secret / Configuration Projection",
+      "categoryId": 5,
+      "description": "Projection of secrets/config with provenance and policy hooks",
+      "signalsModel": "config and secret objects with provenance",
+      "adaptations": "secure configuration delivery",
+      "source": "neurodios/docs/*-Orchestration-Primitives-Tech-Spec-Stub.md",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "ORCH-05",
+      "name": "State & Inventory",
+      "categoryId": 5,
+      "description": "Authoritative queryable state + event stream for Components, Workloads, Environments, and Deployments",
+      "signalsModel": "state store + event bus",
+      "adaptations": "system observability and catalog",
+      "source": "neurodios/docs/*-Orchestration-Primitives-Tech-Spec-Stub.md",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "ORCH-06",
+      "name": "Reconciliation",
+      "categoryId": 5,
+      "description": "Auditable loop driving desired state to reality with external coexistence support",
+      "signalsModel": "desired vs actual diff + apply loop",
+      "adaptations": "continuous convergence",
+      "source": "neurodios/docs/*-Orchestration-Primitives-Tech-Spec-Stub.md",
+      "createdAt": "2026-06-23 23:48:43"
+    },
+    {
+      "id": "DENOM-01",
+      "name": "Validated Systemic Denominators",
+      "categoryId": 2,
+      "description": "Foundational 5-8 elements modulating all primitives",
+      "signalsModel": null,
+      "adaptations": "Modulates BH and kernel for uplift",
+      "source": "NeuroDiOS Denominators + corpus",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "LSA-PRIM-MAP",
+      "name": "LSA Primitive Mapping",
+      "categoryId": 5,
+      "description": "Architecture for living system primitive integration",
+      "signalsModel": null,
+      "adaptations": "Enables manifest generation",
+      "source": "LSA docs + excels in engine",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "GROK-DERIV-01",
+      "name": "GrokSessionDerivationPrimitive",
+      "categoryId": 3,
+      "description": "Meta-primitive: insight extraction from AI compute sessions",
+      "signalsModel": null,
+      "adaptations": "Captures novel solutions from usage",
+      "source": "This session + .grok history",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "JMK-SOVEREIGN-BUS",
+      "name": "Sovereign Event Bus Extension",
+      "categoryId": 4,
+      "description": "Extended bus for personal provenance and uplift events",
+      "signalsModel": null,
+      "adaptations": "Links compute usage to mechanisms",
+      "source": "jasterish-microkernel + this work",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "JMK-PROV-BUS",
+      "name": "Provenance Event Bus Extension",
+      "categoryId": 4,
+      "description": "Bus primitive carrying personal compute events",
+      "signalsModel": null,
+      "adaptations": "Links usage to uplift mechanisms",
+      "source": "jasterish-microkernel + this DB",
+      "createdAt": "2026-06-24 23:19:14"
+    },
+    {
+      "id": "CRYPTO-P1",
+      "name": "{'id': 'primitives/crypto/constant_time_eq', 'lang",
+      "categoryId": 3,
+      "description": "{\"id\": \"primitives/crypto/constant_time_eq\", \"language\": \"rust\", \"prompt\": \"Constant-time equality comparison for byte slices. No early exit on mismatch (resists timing attacks).\", \"solution\": \"pub fn",
+      "signalsModel": null,
+      "adaptations": null,
+      "source": "pitchfork agent training crypto_primitives.jsonl",
+      "createdAt": "2026-06-24 23:23:21"
+    },
+    {
+      "id": "CRYPTO-P2",
+      "name": "{'id': 'primitives/crypto/ct_select', 'language': ",
+      "categoryId": 3,
+      "description": "{\"id\": \"primitives/crypto/ct_select\", \"language\": \"rust\", \"prompt\": \"Constant-time conditional select: returns a if cond=1, b if cond=0. No branching on cond.\", \"solution\": \"pub fn ct_select(cond: u8,",
+      "signalsModel": null,
+      "adaptations": null,
+      "source": "pitchfork agent training crypto_primitives.jsonl",
+      "createdAt": "2026-06-24 23:23:21"
+    },
+    {
+      "id": "CRYPTO-P3",
+      "name": "{'id': 'primitives/crypto/xor_buffer', 'language':",
+      "categoryId": 3,
+      "description": "{\"id\": \"primitives/crypto/xor_buffer\", \"language\": \"rust\", \"prompt\": \"In-place XOR of two byte buffers. Length must match.\", \"solution\": \"pub fn xor_in_place(dst: &mut [u8], src: &[u8]) -> Result<(), ",
+      "signalsModel": null,
+      "adaptations": null,
+      "source": "pitchfork agent training crypto_primitives.jsonl",
+      "createdAt": "2026-06-24 23:23:21"
+    },
+    {
+      "id": "NEURO-HINT-01",
+      "name": "Neuro Hints Primitives Pull",
+      "categoryId": 1,
+      "description": "Hints from macos-version worktree for neuro primitives",
+      "signalsModel": null,
+      "adaptations": null,
+      "source": "projects-apps/macos-version/primitives_pull_neuro_hints.md",
+      "createdAt": "2026-06-24 23:23:21"
+    },
+    {
+      "id": "EFFORT-SKILL",
+      "name": "effort (reasoning capacity primitive)",
+      "categoryId": 3,
+      "description": "Meta-primitive from ~/.grok/skills/effort for controlling reasoning effort, deepSearch, web, artifacts etc. in Grok compute usage",
+      "signalsModel": null,
+      "adaptations": "Enables controlled recursion and insight extraction from corpus/home",
+      "source": "~/.grok/skills/effort/SKILL.md + this work",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "CRYPTO-ct_eq",
+      "name": "constant_time_eq",
+      "categoryId": 3,
+      "description": "Constant-time equality for byte slices (timing attack resistance) from pitchfork agent training primitives",
+      "signalsModel": null,
+      "adaptations": "Secure comparison primitive",
+      "source": " .grok/.../crypto_primitives.jsonl",
+      "createdAt": "2026-06-24 23:23:57"
+    },
+    {
+      "id": "CRYPTO-ct_select",
+      "name": "ct_select",
+      "categoryId": 3,
+      "description": "Constant-time conditional select",
+      "signalsModel": null,
+      "adaptations": "Branchless select for crypto",
+      "source": "pitchfork agent training",
+      "createdAt": "2026-06-24 23:23:57"
+    },
+    {
+      "id": "JSTAR-QUANTIZE",
+      "name": "Quantize",
+      "categoryId": 4,
+      "description": "Quantize model weights for efficient inference, added to JStar as core op with neuro utility",
+      "signalsModel": null,
+      "adaptations": "Enables efficient sovereign ML on neurodivergent devices",
+      "source": ".grok/worktrees/projects-apps/macos-version/src/primitives.rs + neuro_patterns.jstr",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "JSTAR-ADAPT",
+      "name": "Adapt",
+      "categoryId": 4,
+      "description": "Adapter/LoRA/PEFT style adaptation for models",
+      "signalsModel": null,
+      "adaptations": "Personalized models for individual neuro profiles",
+      "source": "same",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "JSTAR-MERGE",
+      "name": "Merge",
+      "categoryId": 4,
+      "description": "Merge adapters or models",
+      "signalsModel": null,
+      "adaptations": "Combine specialist neuro supports",
+      "source": "same",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "JSTAR-EVALUATE",
+      "name": "Evaluate",
+      "categoryId": 4,
+      "description": "Evaluate model or behavior with metrics",
+      "signalsModel": null,
+      "adaptations": "Assess uplift in behavioral health primitives",
+      "source": "same",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "JSTAR-INSTRUCT",
+      "name": "Instruct",
+      "categoryId": 4,
+      "description": "Instruction tuning / following",
+      "signalsModel": null,
+      "adaptations": "Instruct sovereign agents for personal protocols",
+      "source": "same",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "JSTAR-HABITSTACK",
+      "name": "HabitStack",
+      "categoryId": 4,
+      "description": "Stack habits for neuro support (body double, externalize, validate)",
+      "signalsModel": null,
+      "adaptations": "Builds on NEURO_HABIT for executive function uplift",
+      "source": "same + primitives_pull",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "JSTAR-EXTERNALIZE",
+      "name": "Externalize",
+      "categoryId": 4,
+      "description": "Externalize thoughts/memory (body double style)",
+      "signalsModel": null,
+      "adaptations": "Reduces masking and cognitive load",
+      "source": "same",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "JSTAR-VALIDATEEXP",
+      "name": "ValidateExp",
+      "categoryId": 4,
+      "description": "Validate experiences or model outputs with evidence",
+      "signalsModel": null,
+      "adaptations": "Validates personal neuro insights from compute",
+      "source": "same",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "JSTAR-BODYDOUBLE",
+      "name": "BodyDouble",
+      "categoryId": 4,
+      "description": "Body doubling for focus/execution support",
+      "signalsModel": null,
+      "adaptations": "Directly supports BH-01 executive depletion and BH-04 fragmentation",
+      "source": "same",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "NEURO-HABIT",
+      "name": "NEURO_HABIT",
+      "categoryId": 4,
+      "description": "Core neuro habit primitive for behavioral health modeling",
+      "signalsModel": null,
+      "adaptations": "Foundation for habit stacking and regulation mechanisms",
+      "source": "primitives.rs and neuro_patterns.jstr",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "EXEC-DYSFUNCTION",
+      "name": "EXEC_DYSFUNCTION",
+      "categoryId": 4,
+      "description": "Models executive dysfunction in neurodivergent states",
+      "signalsModel": null,
+      "adaptations": "Links directly to BH-01 Executive Depletion",
+      "source": "same",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "SENSORY",
+      "name": "SENSORY",
+      "categoryId": 4,
+      "description": "Sensory processing primitive",
+      "signalsModel": null,
+      "adaptations": "Direct support for BH-03 Sensory Overload",
+      "source": "same",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "CRYPTO-CTEQ",
+      "name": "constant_time_eq",
+      "categoryId": 3,
+      "description": "Constant-time byte compare for crypto (from pitchfork agent training)",
+      "signalsModel": null,
+      "adaptations": "Secure primitive for sovereign systems",
+      "source": "~/.grok/worktrees/.../pitchfork/agent/training/data/primitives/crypto_primitives.jsonl",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "CRYPTO-CTSEL",
+      "name": "ct_select",
+      "categoryId": 3,
+      "description": "Constant-time select",
+      "signalsModel": null,
+      "adaptations": "Branchless crypto op",
+      "source": "same",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "CRYPTO-XOR",
+      "name": "xor_in_place",
+      "categoryId": 3,
+      "description": "Constant-time XOR buffer",
+      "signalsModel": null,
+      "adaptations": "Secure data op",
+      "source": "same",
+      "createdAt": "2026-06-24"
+    },
+    {
+      "id": "DOC-STATE-ATTEST-01",
+      "name": "Document State Attestation",
+      "categoryId": 5,
+      "description": "A governance primitive that turns an owner-approved current document state into a hash-validated active record while preserving the predecessor seal record and path history.",
+      "signalsModel": "current document bytes; protected path; control boundary; predecessor record; reviewed migration plan",
+      "adaptations": "rebaseline; exact relocation; retirement with replacement references; post-change validation",
+      "source": "Structure/documentation-immutability/evidence/RECOVERY_MIGRATION_2026-09-17.json",
+      "createdAt": "2026-09-17 20:17:55"
+    },
+    {
+      "id": "EFFORT-HEAVY",
+      "name": "EFFORT-HEAVY",
+      "categoryId": 3,
+      "description": "Explicit heavy-reasoning state that enables recursive corpus analysis.",
+      "signalsModel": "An explicit deep_search_flag selects deeper bounded analysis.",
+      "adaptations": "Increase analysis depth while retaining scope and provenance.",
+      "source": "primitives/primitives_data.jstr",
+      "createdAt": "2026-09-18T00:31:23Z"
+    }
+  ],
+  "relationships": [
+    {
+      "id": 1,
+      "fromPrimitiveId": "BH-06",
+      "toPrimitiveId": "BH-01",
+      "relType": "sparks",
+      "description": "Sleep debt lowers cognitive capacity, accelerating depletion",
+      "strength": 8
+    },
+    {
+      "id": 2,
+      "fromPrimitiveId": "BH-01",
+      "toPrimitiveId": "BH-02",
+      "relType": "sparks",
+      "description": "Depletion drives compensatory masking behavior",
+      "strength": 7
+    },
+    {
+      "id": 3,
+      "fromPrimitiveId": "BH-03",
+      "toPrimitiveId": "BH-05",
+      "relType": "amplifies",
+      "description": "Sensory overload contributes to emotional spikes",
+      "strength": 6
+    },
+    {
+      "id": 4,
+      "fromPrimitiveId": "BH-04",
+      "toPrimitiveId": "BH-05",
+      "relType": "amplifies",
+      "description": "Fragmentation increases vulnerability to RSD",
+      "strength": 6
+    },
+    {
+      "id": 5,
+      "fromPrimitiveId": "CC-01",
+      "toPrimitiveId": "BH-01",
+      "relType": "amplifies",
+      "description": "High fluctuation velocity accelerates depletion",
+      "strength": 5
+    },
+    {
+      "id": 6,
+      "fromPrimitiveId": "P040",
+      "toPrimitiveId": "C052",
+      "relType": "depends_on",
+      "description": "AGG_MEAN used as feature for Random Forest",
+      "strength": 4
+    },
+    {
+      "id": 7,
+      "fromPrimitiveId": "KERNEL-bus",
+      "toPrimitiveId": "ORCH-06",
+      "relType": "enables",
+      "description": "Event bus enables reconciliation loops",
+      "strength": 9
+    },
+    {
+      "id": 8,
+      "fromPrimitiveId": "ORCH-06",
+      "toPrimitiveId": "BH-01",
+      "relType": "enables",
+      "description": "Reconciliation can trigger budget enforcement adaptations",
+      "strength": 6
+    },
+    {
+      "id": 9,
+      "fromPrimitiveId": "GROK-DERIV-01",
+      "toPrimitiveId": "BH-01",
+      "relType": "enables",
+      "description": "Heavy effort + Grok usage extracts deeper personal depletion signals",
+      "strength": 9
+    },
+    {
+      "id": 10,
+      "fromPrimitiveId": "JMK-SOVEREIGN-BUS",
+      "toPrimitiveId": "GROK-DERIV-01",
+      "relType": "sparks",
+      "description": "Bus carries provenance events from compute",
+      "strength": 8
+    },
+    {
+      "id": 11,
+      "fromPrimitiveId": "DENOM-01",
+      "toPrimitiveId": "BH-06",
+      "relType": "modulates",
+      "description": "Denominators affect sleep debt impact",
+      "strength": 6
+    },
+    {
+      "id": 12,
+      "fromPrimitiveId": "GROK-DERIV-01",
+      "toPrimitiveId": "BH-01",
+      "relType": "enables",
+      "description": "Heavy effort Grok usage extracts personal depletion signals from corpus",
+      "strength": 9
+    },
+    {
+      "id": 13,
+      "fromPrimitiveId": "JMK-PROV-BUS",
+      "toPrimitiveId": "GROK-DERIV-01",
+      "relType": "sparks",
+      "description": "Bus carries provenance from compute usage to mechanisms",
+      "strength": 8
+    },
+    {
+      "id": 14,
+      "fromPrimitiveId": "DENOM-01",
+      "toPrimitiveId": "BH-06",
+      "relType": "modulates",
+      "description": "Denominators scale sleep debt impact",
+      "strength": 6
+    },
+    {
+      "id": 15,
+      "fromPrimitiveId": "GROK-DERIV-01",
+      "toPrimitiveId": "CRYPTO-P1",
+      "relType": "composes",
+      "description": "Crypto primitives from agent training as additional atomic for pitchfork work",
+      "strength": 5
+    },
+    {
+      "id": 16,
+      "fromPrimitiveId": "GROK-DERIV-01",
+      "toPrimitiveId": "NEURO-HINT-01",
+      "relType": "sparks",
+      "description": "Neuro hints spark additional behavioral primitives",
+      "strength": 5
+    },
+    {
+      "id": 17,
+      "fromPrimitiveId": "GROK-DERIV-01",
+      "toPrimitiveId": "BH-01",
+      "relType": "enables",
+      "description": "Grok derivation enables deeper extraction of personal depletion primitives",
+      "strength": 9
+    },
+    {
+      "id": 18,
+      "fromPrimitiveId": "GROK-DERIV-01",
+      "toPrimitiveId": "NEURO-HINT-01",
+      "relType": "composes",
+      "description": "Composes neuro hints into main BH set",
+      "strength": 6
+    },
+    {
+      "id": 19,
+      "fromPrimitiveId": "EFFORT-SKILL",
+      "toPrimitiveId": "GROK-DERIV-01",
+      "relType": "enables",
+      "description": "Effort mode powers the derivation of new primitives from scans",
+      "strength": 5
+    },
+    {
+      "id": 20,
+      "fromPrimitiveId": "NEURO-HABIT",
+      "toPrimitiveId": "BH-01",
+      "relType": "supports",
+      "description": "NEURO_HABIT primitives support modeling and mitigation of Executive Depletion",
+      "strength": 8
+    },
+    {
+      "id": 21,
+      "fromPrimitiveId": "EXEC-DYSFUNCTION",
+      "toPrimitiveId": "BH-01",
+      "relType": "models",
+      "description": "Direct modeling of BH-01 core state",
+      "strength": 9
+    },
+    {
+      "id": 22,
+      "fromPrimitiveId": "SENSORY",
+      "toPrimitiveId": "BH-03",
+      "relType": "models",
+      "description": "Core for Sensory Overload primitive",
+      "strength": 9
+    },
+    {
+      "id": 23,
+      "fromPrimitiveId": "JSTAR-BODYDOUBLE",
+      "toPrimitiveId": "BH-04",
+      "relType": "mitigates",
+      "description": "Body doubling reduces context fragmentation",
+      "strength": 7
+    },
+    {
+      "id": 24,
+      "fromPrimitiveId": "JSTAR-HABITSTACK",
+      "toPrimitiveId": "CC-02",
+      "relType": "builds",
+      "description": "Habit stacks reduce recovery debt over time",
+      "strength": 6
+    },
+    {
+      "id": 25,
+      "fromPrimitiveId": "GROK-DERIV-01",
+      "toPrimitiveId": "JSTAR-HABITSTACK",
+      "relType": "derives",
+      "description": "Grok corpus scan surfaced these JStar neuro primitives from user worktrees",
+      "strength": 5
+    },
+    {
+      "id": 26,
+      "fromPrimitiveId": "NEURO-HABIT",
+      "toPrimitiveId": "BH-01",
+      "relType": "supports",
+      "description": "Supports mitigation of executive depletion",
+      "strength": 8
+    },
+    {
+      "id": 27,
+      "fromPrimitiveId": "EXEC-DYSFUNCTION",
+      "toPrimitiveId": "BH-01",
+      "relType": "models",
+      "description": "Direct model of core state",
+      "strength": 9
+    },
+    {
+      "id": 28,
+      "fromPrimitiveId": "SENSORY",
+      "toPrimitiveId": "BH-03",
+      "relType": "models",
+      "description": "Core for sensory overload",
+      "strength": 9
+    },
+    {
+      "id": 29,
+      "fromPrimitiveId": "JSTAR-BODYDOUBLE",
+      "toPrimitiveId": "BH-04",
+      "relType": "mitigates",
+      "description": "Reduces fragmentation",
+      "strength": 7
+    },
+    {
+      "id": 30,
+      "fromPrimitiveId": "GROK-DERIV-01",
+      "toPrimitiveId": "JSTAR-HABITSTACK",
+      "relType": "derives",
+      "description": "Grok scan integrated these from user JStar work",
+      "strength": 5
+    },
+    {
+      "id": 31,
+      "fromPrimitiveId": "CRYPTO-CTEQ",
+      "toPrimitiveId": "KERNEL-bus",
+      "relType": "enables",
+      "description": "Secure event transport in sovereign kernel",
+      "strength": 4
+    }
+  ],
+  "quarks": [
+    {
+      "id": 1,
+      "primitiveId": "BH-01",
+      "name": "task_initiation_latency_signal",
+      "type": "signal",
+      "description": "Sustained elevation in task initiation latency"
+    },
+    {
+      "id": 2,
+      "primitiveId": "BH-01",
+      "name": "context_switch_frequency_signal",
+      "type": "signal",
+      "description": "Increase in context switch frequency without productivity gain"
+    },
+    {
+      "id": 3,
+      "primitiveId": "BH-01",
+      "name": "hrv_deviation_signal",
+      "type": "signal",
+      "description": "Drop in heart rate variability below personal baseline"
+    },
+    {
+      "id": 4,
+      "primitiveId": "BH-01",
+      "name": "executive_budget_function",
+      "type": "function",
+      "description": "ExecutiveBudgetRemaining calculation"
+    },
+    {
+      "id": 5,
+      "primitiveId": "BH-01",
+      "name": "depletion_threshold",
+      "type": "state",
+      "description": "Depletion Threshold Crossed state"
+    },
+    {
+      "id": 6,
+      "primitiveId": "BH-06",
+      "name": "sleep_debt_hours",
+      "type": "signal",
+      "description": "Core sleep debt measurement"
+    },
+    {
+      "id": 7,
+      "primitiveId": "BH-06",
+      "name": "cognitive_capacity_modifier",
+      "type": "function",
+      "description": "f(sleep_debt_hours, time_since_last_quality_rest, circadian_phase_offset)"
+    },
+    {
+      "id": 8,
+      "primitiveId": "P001",
+      "name": "api_fetch",
+      "type": "function",
+      "description": "Core data ingestion function"
+    },
+    {
+      "id": 9,
+      "primitiveId": "KERNEL-bus",
+      "name": "event_publish",
+      "type": "interface",
+      "description": "publish/subscribe event transport"
+    },
+    {
+      "id": 10,
+      "primitiveId": "ORCH-06",
+      "name": "diff_engine",
+      "type": "component",
+      "description": "Compares desired vs actual state"
+    },
+    {
+      "id": 11,
+      "primitiveId": "GROK-DERIV-01",
+      "name": "session_corpus_scan",
+      "type": "signal",
+      "description": "Scanning home + .grok for primitives"
+    },
+    {
+      "id": 12,
+      "primitiveId": "GROK-DERIV-01",
+      "name": "novel_solution_extraction",
+      "type": "function",
+      "description": "Deriving mechanisms from interactions"
+    },
+    {
+      "id": 13,
+      "primitiveId": "DENOM-01",
+      "name": "systemic_modulator",
+      "type": "component",
+      "description": "Base for all uplift calculations"
+    },
+    {
+      "id": 14,
+      "primitiveId": "GROK-DERIV-01",
+      "name": "grok_corpus_scan",
+      "type": "signal",
+      "description": "Scanning ~/Projects + ~/.grok for primitives"
+    },
+    {
+      "id": 15,
+      "primitiveId": "GROK-DERIV-01",
+      "name": "novel_derivation",
+      "type": "function",
+      "description": "Turning sessions into DB entries + mechanisms"
+    },
+    {
+      "id": 16,
+      "primitiveId": "DENOM-01",
+      "name": "systemic_base",
+      "type": "component",
+      "description": "Modulates every uplift path"
+    },
+    {
+      "id": 17,
+      "primitiveId": "GROK-DERIV-01",
+      "name": "worktree_scan",
+      "type": "signal",
+      "description": "Finding primitives in .grok worktrees and Projects"
+    },
+    {
+      "id": 18,
+      "primitiveId": "GROK-DERIV-01",
+      "name": "home_folder_scan",
+      "type": "signal",
+      "description": "Scanning ~ and .grok for all primitives per user work"
+    },
+    {
+      "id": 19,
+      "primitiveId": "GROK-DERIV-01",
+      "name": "jasterish_export",
+      "type": "function",
+      "description": "Exporting data via Jasterish definition"
+    },
+    {
+      "id": 20,
+      "primitiveId": "EFFORT-SKILL",
+      "name": "deepsearch_flag",
+      "type": "control",
+      "description": "Enables exhaustive home/corpus scan"
+    },
+    {
+      "id": 21,
+      "primitiveId": "JSTAR-HABITSTACK",
+      "name": "habit_stacking_mechanism",
+      "type": "component",
+      "description": "Composes multiple habits for uplift"
+    },
+    {
+      "id": 22,
+      "primitiveId": "NEURO-HABIT",
+      "name": "neuro_habit_detector",
+      "type": "function",
+      "description": "Detects and models habit patterns in behavioral data"
+    },
+    {
+      "id": 23,
+      "primitiveId": "EXEC-DYSFUNCTION",
+      "name": "exec_dysreg_spike",
+      "type": "signal",
+      "description": "Models spikes in executive dysregulation"
+    },
+    {
+      "id": 24,
+      "primitiveId": "SENSORY",
+      "name": "sensory_load_index",
+      "type": "metric",
+      "description": "Quantifies overload for BH-03"
+    },
+    {
+      "id": 25,
+      "primitiveId": "JSTAR-HABITSTACK",
+      "name": "habit_stacking_mechanism",
+      "type": "component",
+      "description": "Composes habits for uplift"
+    },
+    {
+      "id": 26,
+      "primitiveId": "NEURO-HABIT",
+      "name": "neuro_habit_detector",
+      "type": "function",
+      "description": "Detects patterns"
+    },
+    {
+      "id": 27,
+      "primitiveId": "EXEC-DYSFUNCTION",
+      "name": "exec_dysreg_spike",
+      "type": "signal",
+      "description": "Models spikes"
+    },
+    {
+      "id": 28,
+      "primitiveId": "SENSORY",
+      "name": "sensory_load_index",
+      "type": "metric",
+      "description": "Quantifies overload"
+    },
+    {
+      "id": 29,
+      "primitiveId": "EFFORT-HEAVY",
+      "name": "deep_search_flag",
+      "type": "state",
+      "description": "Enables recursion over the selected corpus."
+    },
+    {
+      "id": 30,
+      "primitiveId": "EFFORT-HEAVY",
+      "name": "scope_boundary",
+      "type": "control",
+      "description": "Keeps heavy analysis within the authorized corpus."
+    }
+  ],
+  "actions": [
+    {
+      "id": 1,
+      "name": "tighten_context_budget",
+      "description": "Automatically reduce allowable context switches",
+      "primitiveId": "BH-01",
+      "implementationNotes": "Core daemon function"
+    },
+    {
+      "id": 2,
+      "name": "insert_decompression_context",
+      "description": "Schedule low-demand recovery period",
+      "primitiveId": "BH-02",
+      "implementationNotes": "Scheduler integration"
+    },
+    {
+      "id": 3,
+      "name": "enforce_sensory_buffer",
+      "description": "Insert mandatory buffers between high-input tasks",
+      "primitiveId": "BH-03",
+      "implementationNotes": "UI/Kernel hook"
+    },
+    {
+      "id": 4,
+      "name": "publish_sovereign_event",
+      "description": "Emit event on the Sovereign Event Bus",
+      "primitiveId": "KERNEL-bus",
+      "implementationNotes": "Core primitive"
+    },
+    {
+      "id": 5,
+      "name": "reconcile_workload",
+      "description": "Drive desired state toward reality",
+      "primitiveId": "ORCH-06",
+      "implementationNotes": "Platform mechanism"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": 1,
+      "name": "ContextBudgetEnforcer",
+      "description": "Prevents performance variance by protecting executive resources",
+      "solvesProblem": "Solves decision quality degradation and burnout risk",
+      "generatesUplift": "Sustained executive function and reduced long-term neurological cost",
+      "type": "adaptation"
+    },
+    {
+      "id": 2,
+      "name": "MorphogeneticRecoveryCycle",
+      "description": "Restores agency and capacity through targeted recovery",
+      "solvesProblem": "Solves cumulative restorative deficit (Recovery Debt)",
+      "generatesUplift": "Measurable uplift in next-day performance and emotional stability",
+      "type": "recovery"
+    },
+    {
+      "id": 3,
+      "name": "AtomicInsightPipeline",
+      "description": "Transforms raw data into validated, actionable artifacts",
+      "solvesProblem": "Solves lack of grounded insight from complex agent data",
+      "generatesUplift": "Higher quality inputs for J-jobs and human decision making",
+      "type": "insight"
+    },
+    {
+      "id": 4,
+      "name": "SovereignReconciliationEngine",
+      "description": "Maintains authoritative system state without external dependency",
+      "solvesProblem": "Solves drift and reliance on third-party orchestrators",
+      "generatesUplift": "Full auditability and self-sovereignty",
+      "type": "orchestration"
+    },
+    {
+      "id": 5,
+      "name": "PersonalComputeNoveltyTracker",
+      "description": "Tracks and attributes novel solutions (DB, effort skill, chains) generated via Grok/compute",
+      "solvesProblem": "Solves forgetting or losing provenance of insights from AI collaboration",
+      "generatesUplift": "Uplift: personal, queryable history of compute-enabled breakthroughs aligned to neurodivergent vision",
+      "type": "provenance"
+    },
+    {
+      "id": 6,
+      "name": "SovereignUpliftEventBus",
+      "description": "Jasterish bus + provenance for real-time uplift events from primitives",
+      "solvesProblem": "Solves lack of sovereign feedback loop for behavioral adaptation",
+      "generatesUplift": "Uplift: closed-loop detection of depletion/masking with personal data sovereignty",
+      "type": "recovery"
+    },
+    {
+      "id": 7,
+      "name": "PersonalComputeNoveltyTracker",
+      "description": "Tracks/attributes novel solutions (this DB, effort skill, chains, Jasterish data) generated via Grok sessions",
+      "solvesProblem": "Solves loss of provenance for AI+human breakthroughs",
+      "generatesUplift": "Personal, queryable uplift knowledge graph tied to your compute usage",
+      "type": "provenance"
+    },
+    {
+      "id": 8,
+      "name": "SovereignNeurodivergentUpliftBus",
+      "description": "Jasterish bus + BH primitives + provenance for real-time adaptation events",
+      "solvesProblem": "Solves lack of sovereign, attributable feedback for masking/depletion",
+      "generatesUplift": "Closed-loop uplift with full personal sovereignty and history",
+      "type": "recovery"
+    },
+    {
+      "id": 9,
+      "name": "MultiProjectPrimitiveIntegration",
+      "description": "Integrates primitives from NeuroDiOS, pitchfork agent training, Grok sessions into unified DB",
+      "solvesProblem": "Solves fragmentation of primitives across user's projects",
+      "generatesUplift": "Uplift: unified view for sovereign neuro + crypto systems",
+      "type": "provenance"
+    },
+    {
+      "id": 10,
+      "name": "GrokEnabledPrimitiveDiscovery",
+      "description": "Systematically scans home/.grok/Projects for primitives and derives quarks/rels/mechs with provenance",
+      "solvesProblem": "Solves manual fragmentation of user corpus across projects and sessions",
+      "generatesUplift": "Uplift: complete, attributable, queryable personal primitive knowledge base tied to compute usage for ongoing NeuroDiOS development",
+      "type": "provenance"
+    },
+    {
+      "id": 11,
+      "name": "NeuroHabitStackUplift",
+      "description": "Uses JSTAR-HABITSTACK + NEURO_HABIT + EXEC_DYSFUNCTION primitives to build and validate personal habit protocols that directly address BH-01, BH-03, BH-04, and CC-02",
+      "solvesProblem": "Solves chronic executive depletion, sensory overload, fragmentation, and recovery debt in neurodivergent users via sovereign JStar primitives",
+      "generatesUplift": "Tangible uplift in daily function, reduced masking, sustained productivity and self-regulation without external cloud dependency",
+      "type": "recovery"
+    },
+    {
+      "id": 12,
+      "name": "SovereignNeuroPrimitiveCompiler",
+      "description": "Leverages the primitives.rs pull + JStar compiler integration (from macos-version work) + Grok-derived meta to extend the kernel with neuro-specific verb ops",
+      "solvesProblem": "Solves the gap between general ML primitives and personalized neurodivergent support in a fully sovereign, auditable Jasterish system",
+      "generatesUplift": "Enables user to compile personal uplift mechanisms (habit stacks, body doubles, sensory regulators) directly into their kernel, with full provenance back to compute usage",
+      "type": "sovereign"
+    },
+    {
+      "id": 13,
+      "name": "NeuroHabitStackUplift",
+      "description": "Uses JSTAR-HABITSTACK + NEURO_HABIT etc to build protocols addressing BH states",
+      "solvesProblem": "Solves chronic depletion, overload, fragmentation via sovereign primitives",
+      "generatesUplift": "Uplift in daily function, reduced masking, self-regulation",
+      "type": "recovery"
+    },
+    {
+      "id": 14,
+      "name": "SovereignNeuroPrimitiveCompiler",
+      "description": "Uses primitives.rs pull + JStar integration + Grok meta to extend kernel",
+      "solvesProblem": "Solves gap between ML primitives and personalized neuro support in sovereign system",
+      "generatesUplift": "User compiles personal uplift into kernel with provenance",
+      "type": "sovereign"
+    },
+    {
+      "id": 15,
+      "name": "SecureSovereignPrimitives",
+      "description": "Integrates crypto primitives (ct_eq etc) with Jasterish kernel for secure neuro/sovereign ops",
+      "solvesProblem": "Solves side-channel risks in personal sovereign compute",
+      "generatesUplift": "Uplift in trust and safety for neurodivergent sovereign systems",
+      "type": "security"
+    }
+  ],
+  "mechanism_actions": [
+    {
+      "mechanismId": 1,
+      "actionId": 1
+    },
+    {
+      "mechanismId": 2,
+      "actionId": 2
+    },
+    {
+      "mechanismId": 3,
+      "actionId": 5
+    },
+    {
+      "mechanismId": 5,
+      "actionId": 4
+    },
+    {
+      "mechanismId": 10,
+      "actionId": 4
+    }
+  ],
+  "clusters": [
+    {
+      "id": 1,
+      "name": "Fatigue & Masking Cluster",
+      "description": "Core cluster for burnout and compensatory behaviors"
+    },
+    {
+      "id": 2,
+      "name": "Sensory & Context Load Cluster",
+      "description": "Overload and fragmentation related states"
+    },
+    {
+      "id": 3,
+      "name": "Atomic Insight Pipeline",
+      "description": "Data processing chain for higher-level decisions"
+    },
+    {
+      "id": 4,
+      "name": "Kernel Substrate",
+      "description": "Foundational execution environment"
+    }
+  ],
+  "cluster_members": [
+    {
+      "clusterId": 1,
+      "primitiveId": "BH-01",
+      "role": "core"
+    },
+    {
+      "clusterId": 1,
+      "primitiveId": "BH-02",
+      "role": "core"
+    },
+    {
+      "clusterId": 1,
+      "primitiveId": "BH-06",
+      "role": "core"
+    },
+    {
+      "clusterId": 1,
+      "primitiveId": "CC-02",
+      "role": "modulator"
+    },
+    {
+      "clusterId": 1,
+      "primitiveId": "CC-03",
+      "role": "modulator"
+    },
+    {
+      "clusterId": 2,
+      "primitiveId": "BH-03",
+      "role": "core"
+    },
+    {
+      "clusterId": 2,
+      "primitiveId": "BH-04",
+      "role": "core"
+    },
+    {
+      "clusterId": 2,
+      "primitiveId": "CC-01",
+      "role": "modulator"
+    },
+    {
+      "clusterId": 2,
+      "primitiveId": "CC-04",
+      "role": "modulator"
+    },
+    {
+      "clusterId": 3,
+      "primitiveId": "P001",
+      "role": "core"
+    },
+    {
+      "clusterId": 3,
+      "primitiveId": "P040",
+      "role": "core"
+    },
+    {
+      "clusterId": 3,
+      "primitiveId": "G015",
+      "role": "core"
+    },
+    {
+      "clusterId": 4,
+      "primitiveId": "KERNEL-bus",
+      "role": "core"
+    },
+    {
+      "clusterId": 4,
+      "primitiveId": "KERNEL-process",
+      "role": "core"
+    },
+    {
+      "clusterId": 4,
+      "primitiveId": "KERNEL-vfs",
+      "role": "core"
+    }
+  ],
+  "tags": [
+    {
+      "id": 1,
+      "name": "neurodivergent"
+    },
+    {
+      "id": 2,
+      "name": "uplift"
+    },
+    {
+      "id": 3,
+      "name": "sovereign"
+    },
+    {
+      "id": 4,
+      "name": "jasterish"
+    },
+    {
+      "id": 5,
+      "name": "personal_compute"
+    },
+    {
+      "id": 6,
+      "name": "novel_solution"
+    },
+    {
+      "id": 7,
+      "name": "mechanism"
+    },
+    {
+      "id": 8,
+      "name": "atomic"
+    },
+    {
+      "id": 9,
+      "name": "kernel"
+    },
+    {
+      "id": 26,
+      "name": "crypto"
+    },
+    {
+      "id": 27,
+      "name": "neuro_hints"
+    },
+    {
+      "id": 42,
+      "name": "neuro"
+    },
+    {
+      "id": 43,
+      "name": "jstarverb"
+    },
+    {
+      "id": 44,
+      "name": "neurosovereign"
+    }
+  ],
+  "primitive_tags": [
+    {
+      "primitiveId": "BH-01",
+      "tagId": 1
+    },
+    {
+      "primitiveId": "BH-01",
+      "tagId": 2
+    },
+    {
+      "primitiveId": "BH-01",
+      "tagId": 5
+    },
+    {
+      "primitiveId": "BH-02",
+      "tagId": 1
+    },
+    {
+      "primitiveId": "BH-02",
+      "tagId": 2
+    },
+    {
+      "primitiveId": "KERNEL-bus",
+      "tagId": 3
+    },
+    {
+      "primitiveId": "KERNEL-bus",
+      "tagId": 4
+    },
+    {
+      "primitiveId": "ORCH-06",
+      "tagId": 3
+    },
+    {
+      "primitiveId": "ORCH-06",
+      "tagId": 2
+    },
+    {
+      "primitiveId": "EFFORT-HEAVY",
+      "tagId": 5
+    },
+    {
+      "primitiveId": "EFFORT-HEAVY",
+      "tagId": 6
+    },
+    {
+      "primitiveId": "EFFORT-HEAVY",
+      "tagId": 2
+    },
+    {
+      "primitiveId": "GROK-DERIV-01",
+      "tagId": 5
+    },
+    {
+      "primitiveId": "GROK-DERIV-01",
+      "tagId": 6
+    },
+    {
+      "primitiveId": "GROK-DERIV-01",
+      "tagId": 2
+    },
+    {
+      "primitiveId": "JMK-PROV-BUS",
+      "tagId": 3
+    },
+    {
+      "primitiveId": "JMK-PROV-BUS",
+      "tagId": 4
+    },
+    {
+      "primitiveId": "JMK-PROV-BUS",
+      "tagId": 5
+    },
+    {
+      "primitiveId": "NEURO-HINT-01",
+      "tagId": 5
+    },
+    {
+      "primitiveId": "NEURO-HINT-01",
+      "tagId": 6
+    },
+    {
+      "primitiveId": "NEURO-HINT-01",
+      "tagId": 2
+    },
+    {
+      "primitiveId": "EFFORT-SKILL",
+      "tagId": 5
+    },
+    {
+      "primitiveId": "EFFORT-SKILL",
+      "tagId": 6
+    },
+    {
+      "primitiveId": "EFFORT-SKILL",
+      "tagId": 2
+    },
+    {
+      "primitiveId": "CRYPTO-ct_eq",
+      "tagId": 26
+    },
+    {
+      "primitiveId": "NEURO-HINT-01",
+      "tagId": 42
+    },
+    {
+      "primitiveId": "JSTAR-HABITSTACK",
+      "tagId": 43
+    },
+    {
+      "primitiveId": "JSTAR-HABITSTACK",
+      "tagId": 44
+    },
+    {
+      "primitiveId": "JSTAR-HABITSTACK",
+      "tagId": 5
+    },
+    {
+      "primitiveId": "NEURO-HABIT",
+      "tagId": 43
+    },
+    {
+      "primitiveId": "NEURO-HABIT",
+      "tagId": 44
+    },
+    {
+      "primitiveId": "NEURO-HABIT",
+      "tagId": 5
+    },
+    {
+      "primitiveId": "EXEC-DYSFUNCTION",
+      "tagId": 43
+    },
+    {
+      "primitiveId": "EXEC-DYSFUNCTION",
+      "tagId": 44
+    },
+    {
+      "primitiveId": "EXEC-DYSFUNCTION",
+      "tagId": 5
+    },
+    {
+      "primitiveId": "SENSORY",
+      "tagId": 43
+    },
+    {
+      "primitiveId": "SENSORY",
+      "tagId": 44
+    },
+    {
+      "primitiveId": "SENSORY",
+      "tagId": 5
+    },
+    {
+      "primitiveId": "GROK-DERIV-01",
+      "tagId": 43
+    },
+    {
+      "primitiveId": "GROK-DERIV-01",
+      "tagId": 44
+    },
+    {
+      "primitiveId": "CRYPTO-CTEQ",
+      "tagId": 26
+    }
+  ],
+  "primitive_metadata": [
+    {
+      "primitiveId": "DOC-STATE-ATTEST-01",
+      "key": "invariant",
+      "value": "Current semantic content is not overwritten; predecessor provenance remains recoverable."
+    },
+    {
+      "primitiveId": "DOC-STATE-ATTEST-01",
+      "key": "evidence_boundary",
+      "value": "Only explicit migration-plan operations and post-change checker results are accepted."
+    },
+    {
+      "primitiveId": "DOC-STATE-ATTEST-01",
+      "key": "verification",
+      "value": "Active immutable-spec checker reports zero failures after controlled re-baselining."
+    },
+    {
+      "primitiveId": "EFFORT-HEAVY",
+      "key": "evidence_boundary",
+      "value": "The declarative Jasterish primitive, quark, relationship, and provenance records."
+    },
+    {
+      "primitiveId": "EFFORT-HEAVY",
+      "key": "invariant",
+      "value": "Heavy analysis starts only from an explicit deep-search state."
+    },
+    {
+      "primitiveId": "EFFORT-HEAVY",
+      "key": "registry_contract",
+      "value": "v1"
+    },
+    {
+      "primitiveId": "EFFORT-HEAVY",
+      "key": "verification",
+      "value": "The primitive resolves its existing tag links and has quark plus provenance rows."
+    }
+  ],
+  "provenance": [
+    {
+      "id": 1,
+      "entityType": "primitive",
+      "entityId": "GROK-DERIV-01",
+      "sourceType": "grok_session",
+      "sourceRef": "current_primitive_analysis_2026-06-24",
+      "description": "This entire query + previous primitive work generated new meta-primitive and DB extensions",
+      "novelSolution": "Novel: Unified primitives DB + Jasterish data + personal provenance tracking in one sovereign model",
+      "timestamp": "2026-06-24"
+    },
+    {
+      "id": 2,
+      "entityType": "mechanism",
+      "entityId": "PersonalComputeNoveltyTracker",
+      "sourceType": "compute_usage",
+      "sourceRef": "effort_skill_creation + db_extension_sessions",
+      "description": "User request for /effort + primitives corpus led directly to this mechanism and tables",
+      "novelSolution": "First end-to-end attribution of Grok-derived uplift artifacts back to compute sessions",
+      "timestamp": "2026-06-24"
+    },
+    {
+      "id": 3,
+      "entityType": "primitive",
+      "entityId": "GROK-DERIV-01",
+      "sourceType": "grok_session",
+      "sourceRef": "grok_primitives_corpus_2026-06-24",
+      "description": "Full home scan + analysis + Jasterish script + DB extension from this query",
+      "novelSolution": "Novel unified sovereign primitives model with personal provenance",
+      "timestamp": "2026-06-24"
+    },
+    {
+      "id": 4,
+      "entityType": "mechanism",
+      "entityId": "PersonalComputeNoveltyTracker",
+      "sourceType": "compute_usage",
+      "sourceRef": "effort_skill+primitives_db_sessions",
+      "description": "User's sequence of /effort + primitives requests directly produced the tracker, Jasterish file, extended DB",
+      "novelSolution": "First traceable attribution of Grok-derived artifacts (DB, views, mechanisms) back to specific compute interactions",
+      "timestamp": "2026-06-24"
+    },
+    {
+      "id": 5,
+      "entityType": "source",
+      "entityId": "primitives_data.jstr",
+      "sourceType": "jasterish_definition",
+      "sourceRef": "~/Projects/primitives_data.jstr",
+      "description": "Jasterish canonical definition of the entire primitives system (BH, atomic, kernel, orchestration + derived)",
+      "novelSolution": "Novel sovereign data definition in Jasterish syntax — your language — that can be loaded/compiled into NeuroDiOS layers. Directly produced by this Grok compute session as part of the primitives corpus work.",
+      "timestamp": "2026-06-24"
+    },
+    {
+      "id": 6,
+      "entityType": "primitive",
+      "entityId": "GROK-DERIV-01",
+      "sourceType": "grok_session",
+      "sourceRef": "grok_home_scan_2026-06-24",
+      "description": "Scanned .grok worktrees and home for additional primitives including crypto and neuro hints",
+      "novelSolution": "Novel: Integrated pitchfork agent training primitives and neuro hints into main primitives DB as derived from user's multi-project work",
+      "timestamp": "2026-06-24 23:23:21"
+    },
+    {
+      "id": 7,
+      "entityType": "primitive",
+      "entityId": "GROK-DERIV-01",
+      "sourceType": "grok_session",
+      "sourceRef": "grok_home_scan_and_primitives_work_2026-06-24",
+      "description": "Scanned entire home folder, .grok worktrees, system-relevant folders for primitives from user work (NeuroDiOS, pitchfork agent training, macos-version)",
+      "novelSolution": "Novel solution: unified DB with tags, provenance, Jasterish data script, views for personal vision uplift",
+      "timestamp": "2026-06-24"
+    },
+    {
+      "id": 8,
+      "entityType": "mechanism",
+      "entityId": "GrokEnabledPrimitiveDiscovery",
+      "sourceType": "compute_usage",
+      "sourceRef": "this_grok_interaction_2026-06-24",
+      "description": "The mechanism itself derived from this query on adding indexes/views/populating from home",
+      "novelSolution": "Direct result of compute usage: the discovery and integration process is now a tracked mechanism in the DB",
+      "timestamp": "2026-06-24"
+    },
+    {
+      "id": 9,
+      "entityType": "primitive",
+      "entityId": "EFFORT-SKILL",
+      "sourceType": "grok_session",
+      "sourceRef": "effort_skill_creation_2026-06",
+      "description": "User /effort query led to creation of dedicated skill for reasoning effort control",
+      "novelSolution": "Novel: First /effort slash command + integration into primitives DB as meta for personal compute vision",
+      "timestamp": "2026-06-24"
+    },
+    {
+      "id": 10,
+      "entityType": "source",
+      "entityId": "insert_primitives.jstr",
+      "sourceType": "jasterish_definition",
+      "sourceRef": "~/Projects/insert_primitives.jstr",
+      "description": "Jasterish declarative insert/data definition script modeling all primitives, quarks, rels, mechs from corpus + home scan",
+      "novelSolution": "Sovereign Jasterish-native representation of the entire system, produced by Grok compute",
+      "timestamp": "2026-06-24"
+    },
+    {
+      "id": 11,
+      "entityType": "primitive",
+      "entityId": "GROK-DERIV-01",
+      "sourceType": "grok_session",
+      "sourceRef": "grok_primitives_corpus_2026-06-24",
+      "description": "Scanned entire home folder, .grok (including worktrees, skills like effort), Projects for all primitives per work done",
+      "novelSolution": "Novel: Unified DB + Jasterish data script + tags/provenance for personal vision uplift tracking compute contributions",
+      "timestamp": "2026-06-24"
+    },
+    {
+      "id": 12,
+      "entityType": "mechanism",
+      "entityId": "PersonalComputeNoveltyTracker",
+      "sourceType": "compute_usage",
+      "sourceRef": "grok_home_scan_and_db_work_2026-06-24",
+      "description": "This interaction and previous generated the mechanism itself and linked provenance",
+      "novelSolution": "Self-referential novel solution: using Grok to build the system that tracks Grok-derived novel solutions",
+      "timestamp": "2026-06-24"
+    },
+    {
+      "id": 13,
+      "entityType": "primitive",
+      "entityId": "JSTAR-HABITSTACK",
+      "sourceType": "grok_session",
+      "sourceRef": "grok_home_scan_2026-06-24",
+      "description": "Discovered via .grok/worktrees/projects-apps/macos-version/src/primitives.rs and pull reports during full home scan",
+      "novelSolution": "Novel integration of user's own JStar neuro primitive work into the main relational primitives DB with provenance back to the exact worktree files and Grok-assisted derivation",
+      "timestamp": "2026-06-24"
+    },
+    {
+      "id": 14,
+      "entityType": "mechanism",
+      "entityId": "NeuroHabitStackUplift",
+      "sourceType": "compute_usage",
+      "sourceRef": "this_grok_interaction_2026-06-24",
+      "description": "The mechanism was synthesized in this session by linking the discovered JStar primitives to BH primitives",
+      "novelSolution": "Self-referential novel solution: Grok usage directly produced a mechanism that models how Grok usage produces uplift mechanisms",
+      "timestamp": "2026-06-24"
+    },
+    {
+      "id": 15,
+      "entityType": "primitive",
+      "entityId": "JSTAR-HABITSTACK",
+      "sourceType": "grok_session",
+      "sourceRef": ".grok/worktrees/projects-apps/macos-version scan 2026-06-24",
+      "description": "Integrated from primitives.rs and pull reports during home scan",
+      "novelSolution": "Novel integration of user JStar neuro work into main DB with full links",
+      "timestamp": "2026-06-24"
+    },
+    {
+      "id": 16,
+      "entityType": "mechanism",
+      "entityId": "NeuroHabitStackUplift",
+      "sourceType": "compute_usage",
+      "sourceRef": "this_grok_interaction_2026-06-24",
+      "description": "Synthesized by linking discovered JStar to BH",
+      "novelSolution": "Self-referential: Grok built tracker for Grok-built mechanisms",
+      "timestamp": "2026-06-24"
+    },
+    {
+      "id": 17,
+      "entityType": "source",
+      "entityId": ".grok/skills",
+      "sourceType": "grok_session",
+      "sourceRef": "grok_skills_scan_2026-06-24",
+      "description": "Scanned ~/.grok/skills including effort skill as meta-primitive for reasoning",
+      "novelSolution": "Novel: effort skill as first-class meta-primitive for controlling Grok compute on primitives corpus",
+      "timestamp": "2026-06-24"
+    },
+    {
+      "id": 18,
+      "entityType": "primitive",
+      "entityId": "DOC-STATE-ATTEST-01",
+      "sourceType": "documentation_integrity",
+      "sourceRef": "Structure/documentation-immutability/evidence/recovery/2026-09-17-current-state/apply-manifest.json",
+      "description": "Extracted from the verified current-state re-baselining process; records a generic governance capability rather than a claim about document authorship.",
+      "novelSolution": "no",
+      "timestamp": "2026-09-17 20:17:55"
+    },
+    {
+      "id": 19,
+      "entityType": "primitive",
+      "entityId": "EFFORT-HEAVY",
+      "sourceType": "declarative_registry",
+      "sourceRef": "primitives/primitives_data.jstr",
+      "description": "Materialized the already-declared heavy effort primitive and its quark.",
+      "novelSolution": "Resolved exact-ID tag references without retargeting them.",
+      "timestamp": "2026-09-18T00:31:23Z"
+    }
+  ]
+}
